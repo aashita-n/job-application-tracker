@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Application Tracker</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Auth Section -->
+        <div id="auth-section">
+            <div class="auth-form">
+                <h2>Login</h2>
+                <form id="login-form">
+                    <input type="email" id="login-email" placeholder="Email" required>
+                    <input type="password" id="login-password" placeholder="Password" required>
+                    <button type="submit">Login</button>
+                </form>
+                <p>Don't have an account? <a href="#" id="show-signup">Sign up</a></p>
+            </div>
+            
+            <div class="auth-form" id="signup-form" style="display: none;">
+                <h2>Sign Up</h2>
+                <form id="signup-form-element">
+                    <input type="text" id="signup-name" placeholder="Full Name" required>
+                    <input type="email" id="signup-email" placeholder="Email" required>
+                    <input type="password" id="signup-password" placeholder="Password" required>
+                    <button type="submit">Sign Up</button>
+                </form>
+                <p>Already have an account? <a href="#" id="show-login">Login</a></p>
+            </div>
+        </div>
+
+        <!-- Main App Section -->
+        <div id="main-app" style="display: none;">
+            <header>
+                <h1>Job Application Tracker</h1>
+                <nav>
+                    <button id="show-dashboard">Dashboard</button>
+                    <button id="show-jobs">Jobs</button>
+                    <button id="show-add-job">Add Job</button>
+                    <button id="logout">Logout</button>
+                </nav>
+            </header>
+
+            <!-- Dashboard -->
+            <div id="dashboard-section">
+                <h2>Dashboard</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Total Jobs</h3>
+                        <span id="total-jobs">0</span>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Applied</h3>
+                        <span id="applied-count">0</span>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Interviews</h3>
+                        <span id="interview-count">0</span>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Offers</h3>
+                        <span id="offer-count">0</span>
+                    </div>
+                </div>
+                
+                <div class="recent-jobs">
+                    <h3>Recent Jobs</h3>
+                    <div id="recent-jobs-list"></div>
+                </div>
+            </div>
+
+            <!-- Jobs List -->
+            <div id="jobs-section" style="display: none;">
+                <h2>My Jobs</h2>
+                
+                <div class="filters">
+                    <input type="text" id="search-jobs" placeholder="Search jobs...">
+                    <select id="filter-status">
+                        <option value="">All Status</option>
+                        <option value="applied">Applied</option>
+                        <option value="interview">Interview</option>
+                        <option value="rejected">Rejected</option>
+                        <option value="offer">Offer</option>
+                    </select>
+                    <input type="text" id="filter-company" placeholder="Filter by company">
+                    <button id="apply-filters">Apply Filters</button>
+                </div>
+
+                <div id="jobs-list"></div>
+            </div>
+
+            <!-- Add Job -->
+            <div id="add-job-section" style="display: none;">
+                <h2>Add New Job</h2>
+                <form id="add-job-form">
+                    <input type="text" id="job-title" placeholder="Job Title" required>
+                    <input type="text" id="job-company" placeholder="Company" required>
+                    <input type="text" id="job-location" placeholder="Location">
+                    <select id="job-type">
+                        <option value="">Select Type</option>
+                        <option value="full-time">Full Time</option>
+                        <option value="part-time">Part Time</option>
+                        <option value="internship">Internship</option>
+                        <option value="contract">Contract</option>
+                    </select>
+                    <input type="date" id="job-deadline" placeholder="Deadline">
+                    <textarea id="job-notes" placeholder="Notes"></textarea>
+                    <button type="submit">Add Job</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
